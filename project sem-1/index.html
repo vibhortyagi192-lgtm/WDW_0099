@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleStreet | Fashion Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #292323;
+    padding-bottom: 75px;
+}
+
+header {
+    background: #24151c;
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #ffb4a2;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.login-btn, .btn {
+    border: 0;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 22px;
+    padding: 9px 18px;
+}
+
+.login-btn {
+    background: #ffb4a2;
+    color: #24151c;
+}
+
+.hero {
+    background: linear-gradient(110deg, rgba(36,21,28,.9), rgba(102,48,63,.65)),
+    url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=80') center/cover;
+    color: white;
+    padding: 65px 8%;
+    min-height: 260px;
+}
+
+.hero h2 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 520px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: #ffb4a2;
+    color: #24151c;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 22px;
+    font-weight: bold;
+}
+
+.section-title {
+    text-align: center;
+    margin: 28px 10px 8px;
+    font-size: 1.7rem;
+    color: #572d3a;
+}
+
+.subtitle {
+    text-align: center;
+    color: #78666b;
+    margin-bottom: 18px;
+    font-size: .9rem;
+}
+
+.login-box {
+    display: none;
+    max-width: 320px;
+    margin: 12px 5% 0 auto;
+    background: white;
+    border: 2px solid #d98d8b;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 16px #0001;
+}
+
+.login-box.show {
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid #d7b9b9;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1150px;
+    margin: auto;
+    padding: 12px 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #f0d8d4;
+    border-radius: 13px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    box-shadow: 0 3px 12px #52252a0d;
+}
+
+.pic {
+    height: 190px;
+    background: #f8efed;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h3 {
+    font-size: 1rem;
+    color: #492632;
+    margin: 10px 0 5px;
+}
+
+.card p {
+    font-size: .82rem;
+    color: #76666a;
+    line-height: 1.4;
+}
+
+.price {
+    font-size: 1.05rem !important;
+    font-weight: bold;
+    color: #b34f61 !important;
+    margin: 7px 0 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+    margin-top: auto;
+}
+
+.btn {
+    flex: 1;
+    padding: 9px 5px;
+    font-size: .78rem;
+}
+
+.cart {
+    background: #f7d6cf;
+    color: #492632;
+}
+
+.buy {
+    background: #9e4358;
+    color: white;
+}
+
+.cart.added {
+    background: #477b61;
+    color: white;
+}
+
+.cart-bar {
+    position: fixed;
+    right: 15px;
+    bottom: 14px;
+    background: #24151c;
+    color: white;
+    padding: 12px 19px;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 3px 12px #0003;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #160d10c9;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff8f5;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+}
+
+.modal-box h2 {
+    color: #572d3a;
+    margin-bottom: 8px;
+}
+
+.modal-box .price {
+    margin: 5px 0;
+}
+
+.modal-box button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.close {
+    float: right;
+    border: 0;
+    background: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.message {
+    display: none;
+    background: #e0f2e7;
+    color: #245a3d;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    background: #24151c;
+    color: #f9e8e5;
+    padding: 20px;
+    font-size: .85rem;
+    margin-top: 25px;
+}
+
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero {
+        padding: 42px 7%;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 8px;
+    }
+
+    .pic {
+        height: 145px;
+    }
+
+    .card {
+        padding: 7px;
+    }
+
+    .card h3 {
+        font-size: .85rem;
+    }
+
+    .card p {
+        font-size: .72rem;
+    }
+
+    .btn {
+        font-size: .68rem;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>StyleStreet</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button class="login-btn" onclick="toggleLogin()">Login</button>
+    <span id="welcome" hidden>Welcome!</span>
+</header>
+
+<div class="login-box" id="loginBox">
+    <form id="loginForm">
+        <h3>Login to StyleStreet</h3>
+
+        <input type="email" id="email"
+        placeholder="Email address" required>
+
+        <input type="password" id="password"
+        placeholder="Password" required>
+
+        <button class="btn buy" type="submit">Login</button>
+    </form>
+</div>
+
+<section class="hero" id="home">
+    <h2>Find Your Everyday Style</h2>
+
+    <p>
+        Explore fresh looks, timeless essentials and statement pieces.
+        Give your wardrobe a new vibe with StyleStreet.
+    </p>
+
+    <a class="shop-btn" href="#collection">
+        Explore Collection
+    </a>
+</section>
+
+<h2 class="section-title" id="collection">
+    Our Fashion Collection
+</h2>
+
+<p class="subtitle">
+    A little style, a lot of confidence.
+</p>
+
+<main class="grid" id="productGrid"></main>
+
+<div class="modal" id="checkoutModal">
+    <div class="modal-box">
+
+        <button class="close" onclick="closeCheckout()">×</button>
+
+        <h2>Complete Your Order</h2>
+
+        <p id="selectedProduct"></p>
+
+        <form id="checkoutForm">
+
+            <input id="customerName" type="text"
+            placeholder="Your name" required>
+
+            <input id="address" type="text"
+            placeholder="Delivery address" required>
+
+            <select id="payment" required>
+                <option value="">Select payment method</option>
+                <option>Cash on delivery</option>
+                <option>UPI</option>
+                <option>Card</option>
+            </select>
+
+            <button class="btn buy" type="submit">
+                Place Order
+            </button>
+
+        </form>
+
+        <p class="message" id="orderMessage">
+            Order placed successfully! (Demo order)
+        </p>
+
+    </div>
+</div>
+
+<div class="cart-bar">
+    🛍️ Cart: <span id="cartCount">0</span>
+</div>
+
+<footer id="about">
+    <p><strong>StyleStreet</strong> — Wear what feels like you.</p>
+    <p>Student demo website. Products, prices and checkout are for demonstration only.</p>
+</footer>
+
+<script>
+
+const products = [
+
+    {
+        name: "Classic White Sneakers",
+        desc: "Comfortable everyday footwear",
+        price: 1999,
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Casual Denim Jacket",
+        desc: "A timeless layer for every season",
+        price: 2499,
+        img: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Women's Summer Dress",
+        desc: "Light, elegant and easy to wear",
+        price: 1799,
+        img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Classic Wrist Watch",
+        desc: "Minimal design with a smart look",
+        price: 1299,
+        img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Leather Handbag",
+        desc: "A stylish pick for daily use",
+        price: 2199,
+        img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Black Sunglasses",
+        desc: "A bold finish to your outfit",
+        price: 899,
+        img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Men's Casual Shirt",
+        desc: "Smart casual fit and soft fabric",
+        price: 1199,
+        img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Everyday Backpack",
+        desc: "Roomy, practical and versatile",
+        price: 1499,
+        img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Running Shoes",
+        desc: "Made for movement and comfort",
+        price: 2299,
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Cozy Hoodie",
+        desc: "Relaxed fit for casual days",
+        price: 1599,
+        img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Denim Jeans",
+        desc: "A wardrobe essential",
+        price: 1899,
+        img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
+    },
+
+    {
+        name: "Floral Top",
+        desc: "A fresh look for sunny days",
+        price: 999,
+        img: "https://images.unsplash.com/photo-1564257577-6a1f1f8f?auto=format&fit=crop&w=600&q=80"
+    }
+
+];
+
+const cart = new Set();
+
+const grid = document.getElementById("productGrid");
+
+products.forEach((p, i) => {
+
+    const card = document.createElement("article");
+
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="pic">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+        </div>
+
+        <h3>${p.name}</h3>
+
+        <p>${p.desc}</p>
+
+        <p class="price">
+            ₹${p.price.toLocaleString("en-IN")}
+        </p>
+
+        <div class="actions">
+            <button class="btn cart" type="button">
+                Add to cart
+            </button>
+
+            <button class="btn buy" type="button">
+                Buy now
+            </button>
+        </div>
+    `;
+
+    const buttons = card.querySelectorAll("button");
+
+    buttons[0].addEventListener("click", () => {
+
+        if (cart.has(i)) {
+
+            cart.delete(i);
+
+            buttons[0].textContent = "Add to cart";
+
+            buttons[0].classList.remove("added");
+
+        } else {
+
+            cart.add(i);
+
+            buttons[0].textContent = "Added ✓";
+
+            buttons[0].classList.add("added");
+
+        }
+
+        document.getElementById("cartCount").textContent = cart.size;
+
+    });
+
+    buttons[1].addEventListener("click", () => {
+        openCheckout(i);
+    });
+
+    grid.appendChild(card);
+
+});
+
+function toggleLogin() {
+
+    document.getElementById("loginBox")
+    .classList.toggle("show");
+
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit", e => {
+
+    e.preventDefault();
+
+    document.getElementById("loginBox")
+    .classList.remove("show");
+
+    document.querySelector(".login-btn").hidden = true;
+
+    const welcome = document.getElementById("welcome");
+
+    welcome.hidden = false;
+
+    welcome.textContent =
+    "Welcome, " +
+    document.getElementById("email").value.split("@")[0] + "!";
+
+});
+
+function openCheckout(i) {
+
+    const p = products[i];
+
+    document.getElementById("selectedProduct").textContent =
+    p.name + " — ₹" + p.price.toLocaleString("en-IN");
+
+    document.getElementById("checkoutForm").hidden = false;
+
+    document.getElementById("orderMessage").style.display = "none";
+
+    document.getElementById("checkoutModal")
+    .classList.add("show");
+
+}
+
+function closeCheckout() {
+
+    document.getElementById("checkoutModal")
+    .classList.remove("show");
+
+}
+
+document.getElementById("checkoutForm")
+.addEventListener("submit", e => {
+
+    e.preventDefault();
+
+    document.getElementById("checkoutForm").hidden = true;
+
+    document.getElementById("orderMessage").style.display = "block";
+
+});
+
+document.getElementById("checkoutModal")
+.addEventListener("click", e => {
+
+    if (e.target.id === "checkoutModal") {
+        closeCheckout();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
